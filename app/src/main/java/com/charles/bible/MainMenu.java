@@ -1,60 +1,26 @@
 package com.charles.bible;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
-import android.widget.Toast;
 
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 
-public class MainMenu extends AppCompatActivity {
-
-    private FirebaseAnalytics mFirebaseAnalytics;
-
-    private AdView mAdView;
+public class MainMenu extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_menu);
+        setupChrome(false);
 
-        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        FirebaseAnalytics.getInstance(this);
 
-        mAdView = findViewById(R.id.adView);
-        AdRequest adRequest = new AdRequest.Builder().build();
-        mAdView.loadAd(adRequest);
+        // Ask for ad consent (where required) before any ad is requested.
+        AdsConsent.gather(this, null);
 
-        Button scriptureSearchButton = findViewById(R.id.button_scripture_search);
-        scriptureSearchButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Open MainActivity
-                Intent intent = new Intent(getApplicationContext(), MainActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        Button exitAppButton = findViewById(R.id.button_exit_app);
-        exitAppButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Exit app
-                finishAffinity();
-            }
-        });
+        findViewById(R.id.button_scripture_search).setOnClickListener(v ->
+                startActivity(new Intent(this, MainActivity.class)));
+        findViewById(R.id.button_about).setOnClickListener(v ->
+                startActivity(new Intent(this, AboutActivity.class)));
     }
-
-    public void AboutButton(View view) {
-        Intent intent = new Intent(this, AboutActivity.class);
-        startActivity(intent);
-        finish();
-    }
-
-
 }

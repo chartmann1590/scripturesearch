@@ -1,23 +1,22 @@
 # ScriptureSearch
 
-Find and compare Bible verses across translations. Free, fast, offline.
+Look up any Bible verse or passage by its reference.
 
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![MIT License](https://img.shields.io/badge/License-MIT-green.svg)
 
 ## Features
 
-- **Powerful Search** — Search by keyword, verse reference, or topic with instant results across multiple translations
-- **Multiple Translations** — Compare verses side by side across different Bible versions
-- **Study Tools** — Save favorite verses, share passages, create reading lists, and bookmark important passages
-- **Audio Bible** — Listen to any verse or chapter with text-to-speech in multiple languages
-- **Clean Interface** — Simple, distraction-free design with dark mode support
-- **Offline Access** — Download translations for offline reading; no internet required after setup
+- **Verse lookup:** type a reference such as John 3:16, Psalm 23 or Romans 8:28-39 and read the passage.
+- **Copy:** copy the reference and verse text to paste anywhere.
+- **Public domain text:** verses come from [bible-api.com](https://bible-api.com/) (World English Bible by default).
 
-## Screenshots
+The app needs an internet connection to look up verses.
 
-*(Add screenshots of the app here)*
+## Ads and privacy
+
+The app is free and shows one banner ad, on the search screen only, in its own section below the content. It uses Google AdMob (with Google's consent message where required), Firebase Analytics and Firebase Crashlytics. See [privacy.html](privacy.html) for the full privacy policy. Ad privacy choices are in the app under About and privacy.
 
 ## Download
 
@@ -25,30 +24,22 @@ Find and compare Bible verses across translations. Free, fast, offline.
 
 ## Building
 
-This is an Android Studio project. To build:
+Android Studio project (Java, minSdk 24, targetSdk 36). Add your own `app/google-services.json`, then build:
 
-1. Clone the repo
-2. Open in Android Studio
-3. Sync Gradle and run
+```
+./gradlew assembleDebug
+```
 
-## Privacy Policy
+A signed release bundle needs `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` set in the environment:
 
-See [privacy.html](privacy.html) for our privacy policy.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+```
+./gradlew bundleRelease
+```
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT, see [LICENSE](LICENSE).
 
 ## Contact
 
-- **Developer:** Charles Hartmann
-- **Email:** me@charleshartmann.com
-- **Website:** https://chartmann1590.github.io/scripturesearch/
-
----
-
-*ScriptureSearch is a free, open-source Bible study app. No ads, no tracking, just Scripture.*
+Charles Hartmann, me@charleshartmann.com
