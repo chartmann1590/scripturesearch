@@ -1,72 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:ads="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainMenu"
-    android:fitsSystemWindows="true">
+    android:orientation="vertical"
+    tools:context=".MainMenu">
 
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
+        android:title="@string/title_menu" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:background="@mipmap/my_background_image_foreground"
-        android:orientation="vertical" >
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Main Menu"
-            android:layout_gravity="center_horizontal"
-            android:textSize="24sp"
-            android:typeface="serif"
+            android:layout_marginBottom="32dp"
+            android:background="#E6FFFFFF"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="@string/menu_welcome"
             android:textColor="#000000"
-            android:textStyle="bold"
-            android:background="#FFFFFF" />
+            android:textSize="18sp"
+            android:typeface="serif" />
 
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1" />
-
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/button_scripture_search"
-            android:layout_width="wrap_content"
+            android:layout_width="240dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:text="Scripture Search" />
+            android:text="@string/menu_search" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/button_about"
-            android:onClick="AboutButton"
-            android:layout_width="wrap_content"
+            android:layout_width="240dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:text="About" />
-
-        <Button
-            android:id="@+id/button_exit_app"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:text="Exit" />
-
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1" />
-
-        <com.google.android.gms.ads.AdView
-            android:id="@+id/adView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:layout_gravity="bottom|center_horizontal"
-            ads:adSize="BANNER"
-            ads:adUnitId="ca-app-pub-8382831211800454/7688686047">
-        </com.google.android.gms.ads.AdView>
+            android:layout_marginTop="12dp"
+            android:text="@string/menu_about" />
 
     </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

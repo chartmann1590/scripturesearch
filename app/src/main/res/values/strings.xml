@@ -1,21 +1,31 @@
 <resources>
     <string name="app_name">ScriptureSearch</string>
-    <string name="about_text"><![CDATA[ My new Scripture search app is a powerful tool that will help you explore the Bible in depth and find the verses you need. Whether you want to study a specific topic, this app has it all.
+    <string name="title_menu">ScriptureSearch</string>
+    <string name="title_search">Find a verse</string>
+    <string name="title_about">About and privacy</string>
 
-With my app, you can:
+    <string name="menu_welcome">Look up any Bible verse or passage by its reference.</string>
+    <string name="menu_search">Find a verse</string>
+    <string name="menu_about">About and privacy</string>
 
-- Search for any keyword or reference
-- Share verses with friends via social media, email, or text
-- Access thousands of reading plans and devotionals to grow in your faith
+    <string name="search_intro">Type a reference such as John 3:16, Psalm 23 or Romans 8:28-39, then tap Search.</string>
+    <string name="search_hint">Reference, for example John 3:16</string>
+    <string name="search_button">Search</string>
+    <string name="copy_button">Copy</string>
+    <string name="copied">Verse copied</string>
+    <string name="error_empty">Type a Bible reference first.</string>
+    <string name="error_not_found">That reference wasn\'t found. Check the book name, chapter and verse.</string>
+    <string name="error_network">Couldn\'t reach the verse service. Check your connection and try again.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="translation_label">Translation: %1$s</string>
+    <string name="ad_label">Advertisement</string>
 
-My app is easy to use!
-
-My app is based on bible-api.com, one of the most popular online Bible tools. It also integrates with other apps like YouVersion and Bible Search! for more features and options.
-
-My app is designed to help you seek and find God&apos;s Word in a new way. Download it today and discover how it can transform your personal Bible study.
-
-
-        My site uses bible-api.com to provide a JSON API for grabbing bible verses and passages. You can lookup scripture by using this format: BOOK+CHAPTER:VERSE. You can also specify different translations, verse numbers, and ranges using query parameters. For more details, please visit bible-api.com or check out their GitHub repository.
-
-: https://github.com/seven1m/bible_api ]]> </string>
+    <string name="about_text">ScriptureSearch looks up Bible verses and passages by reference. Type a reference such as John 3:16 or Psalm 23 and the app shows the text, which you can copy.\n\nVerse text comes from the free bible-api.com service and uses the World English Bible, a public domain translation. The app needs an internet connection to look up verses.\n\nThe app is free and shows a banner ad on the search screen. It uses Google AdMob for ads and Google Firebase for app statistics and crash reports. See the privacy policy for what these services collect.\n\nQuestions or feedback: me@charleshartmann.com</string>
+    <string name="about_privacy_policy">Privacy policy</string>
+    <string name="about_privacy_options">Ad privacy choices</string>
+    <string name="about_credits">Verse data: bible-api.com</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="privacy_policy_url" translatable="false">https://chartmann1590.github.io/scripturesearch/privacy.html</string>
+    <string name="bible_api_url" translatable="false">https://bible-api.com/</string>
+    <string name="no_browser">No app found to open the link.</string>
 </resources>

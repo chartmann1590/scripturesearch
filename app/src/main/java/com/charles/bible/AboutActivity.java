@@ -1,48 +1,35 @@
 package com.charles.bible;
 
-import androidx.appcompat.app.AppCompatActivity;
-
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.TextView;
 
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.firebase.analytics.FirebaseAnalytics;
+public class AboutActivity extends BaseActivity {
 
-public class AboutActivity extends AppCompatActivity {
-
-    private FirebaseAnalytics mFirebaseAnalytics;
-
-    private AdView mAdView;
+    private View privacyOptionsButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_about);
+        setupChrome(true);
 
-        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        ((TextView) findViewById(R.id.text_version))
+                .setText(getString(R.string.about_version, BuildConfig.VERSION_NAME));
 
-        mAdView = findViewById(R.id.adView);
-        AdRequest adRequest = new AdRequest.Builder().build();
-        mAdView.loadAd(adRequest);
+        findViewById(R.id.button_privacy_policy).setOnClickListener(v ->
+                openUrl(getString(R.string.privacy_policy_url)));
+        findViewById(R.id.button_credits).setOnClickListener(v ->
+                openUrl(getString(R.string.bible_api_url)));
+
+        privacyOptionsButton = findViewById(R.id.button_privacy_options);
+        privacyOptionsButton.setOnClickListener(v -> AdsConsent.showPrivacyOptions(this));
     }
 
-    public void AboutButton(View view) {
-
-        String url = "https://www.buymeacoffee.com/charleshartmann";
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(Uri.parse(url));
-        startActivity(intent);
-
-    }
-
-    public void CloseButton(View view) {
-
-        Intent intent = new Intent(this, MainMenu.class);
-        startActivity(intent);
-        finish();
-
+    @Override
+    protected void onResume() {
+        super.onResume();
+        privacyOptionsButton.setVisibility(
+                AdsConsent.isPrivacyOptionsRequired(this) ? View.VISIBLE : View.GONE);
     }
 }
