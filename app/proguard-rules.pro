@@ -19,3 +19,6 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+# Keep line numbers so Crashlytics stack traces stay readable after R8.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
