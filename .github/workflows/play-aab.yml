@@ -7,9 +7,8 @@ on:
     paths: [.github/workflows/play-aab.yml]
 
 permissions:
-  contents: read
-
-jobs:
+  contents: write
+  jobs:
   aab:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -55,3 +54,9 @@ jobs:
             app/build/outputs/bundle/release/app-release.aab
             /tmp/aab-build.log
           retention-days: 7
+
+      - name: Publish AAB as GitHub Release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "aab-1.2.1-4" app/build/outputs/bundle/release/app-release.aab --title "ScriptureSearch 1.2.1 (4) signed AAB" --notes "Signed release bundle, play-services-ads 25.6.0" || gh release upload "aab-1.2.1-4" app/build/outputs/bundle/release/app-release.aab --clobber
