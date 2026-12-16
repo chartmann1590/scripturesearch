@@ -1,4 +1,4 @@
-name: Play AAB v1.2 (signed, manual)
+name: Play AAB (signed, manual)
 
 on:
   workflow_dispatch: {}
